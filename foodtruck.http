@@ -1,0 +1,114 @@
+### FoodTruck API — REST Client para VS Code
+### Instalar extensión: "REST Client" (Huachao Mao)
+
+@baseUrl = http://localhost:8000
+
+# ══════════════════════════════════════════════
+# PUC 2 — Registrar el pedido en el sistema
+# ══════════════════════════════════════════════
+
+### Ver productos disponibles (para saber qué agregar al pedido)
+GET {{baseUrl}}/productos/
+
+### Crear un pedido nuevo
+POST {{baseUrl}}/pedidos/
+Content-Type: application/json
+
+{}
+
+### Ver lista de pedidos (Pantalla 1)
+GET {{baseUrl}}/pedidos/
+
+### Aceptar un pedido (Pantalla 1 → botón Aceptar)
+PUT {{baseUrl}}/pedidos/1/aceptar
+
+### Rechazar un pedido (Pantalla 1 → botón Rechazar)
+PUT {{baseUrl}}/pedidos/1/rechazar
+
+### Deshacer el rechazo (Pantalla 2 → botón Deshacer, disponible 30s)
+PUT {{baseUrl}}/pedidos/1/deshacer-rechazo
+
+### Ver detalle del pedido (Pantalla 3)
+GET {{baseUrl}}/pedidos/1
+
+### Agregar producto al pedido (Pantalla 3 → + Agregar producto)
+POST {{baseUrl}}/pedidos/1/productos
+Content-Type: application/json
+
+{
+  "producto_id": 1,
+  "cantidad": 2
+}
+
+### Modificar cantidad de un producto (Pantalla 3 → botones − y +)
+PUT {{baseUrl}}/pedidos/1/productos/1
+Content-Type: application/json
+
+{
+  "nueva_cantidad": 1
+}
+
+### Cancelar el pedido (Pantalla 3 → botón Cancelar pedido)
+DELETE {{baseUrl}}/pedidos/1
+
+# ══════════════════════════════════════════════
+# PUC 3 — Procesar pago electrónico
+# ══════════════════════════════════════════════
+
+### Pagar con TARJETA (Pantallas 4, 5, 6, 7)
+POST {{baseUrl}}/pedidos/1/pago
+Content-Type: application/json
+
+{
+  "metodo": "TARJETA"
+}
+
+### Pagar con MERCADO_PAGO (Pantallas 8, 9, 10)
+POST {{baseUrl}}/pedidos/1/pago
+Content-Type: application/json
+
+{
+  "metodo": "MERCADO_PAGO"
+}
+
+### Pagar con EFECTIVO — requiere monto_recibido, devuelve cambio (Pantallas 11, 12)
+POST {{baseUrl}}/pedidos/1/pago
+Content-Type: application/json
+
+{
+  "metodo": "EFECTIVO",
+  "monto_recibido": 1000.00
+}
+
+# ══════════════════════════════════════════════
+# FLUJO COMPLETO (ejecutar en orden)
+# ══════════════════════════════════════════════
+
+### PASO 1 — Ver qué hay en el menú
+GET {{baseUrl}}/productos/
+
+### PASO 2 — Crear pedido
+POST {{baseUrl}}/pedidos/
+Content-Type: application/json
+
+{}
+
+### PASO 3 — Agregar productos (usar el id del pedido creado)
+POST {{baseUrl}}/pedidos/2/productos
+Content-Type: application/json
+
+{
+  "producto_id": 1,
+  "cantidad": 1
+}
+
+### PASO 4 — Aceptar el pedido
+PUT {{baseUrl}}/pedidos/2/aceptar
+
+### PASO 5 — Procesar pago con tarjeta
+POST {{baseUrl}}/pedidos/2/pago
+Content-Type: application/json
+
+{
+  "metodo": "TARJETA"
+}
