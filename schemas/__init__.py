@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from typing import List, Optional
 from datetime import datetime
 from models.enums import EstadoPedido, EstadoPago
@@ -86,7 +86,7 @@ class AgregarProductoRequest(BaseModel):
 
 
 class ModificarCantidadRequest(BaseModel):
-    nueva_cantidad: int
+    nueva_cantidad: int = Field(ge=0)
 
 
 # ── Pago ──────────────────────────────────────────────────────────────────────

@@ -175,7 +175,8 @@ def agregar_producto(pedido_id: int, request: AgregarProductoRequest, db: Sessio
     response_model=PedidoOut,
     summary="[PUC2] Modificar cantidad de un producto",
     description="El cajero usa los botones − y + para ajustar la cantidad. "
-                "Verifica stock antes de confirmar.",
+                "Verifica stock antes de confirmar. Si la cantidad llega a 0, "
+                "el producto se elimina del pedido.",
 )
 def modificar_cantidad(
     pedido_id: int,

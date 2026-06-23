@@ -73,10 +73,16 @@ class PedidoRepository:
         return pedido
 
     def modificar_cantidad(self, pedido: Pedido, producto_id: int, nueva_cantidad: int) -> Pedido:
-        """Reemplaza la cantidad de un producto en el pedido."""
+        """Reemplaza la cantidad de un producto en el pedido.
+
+        Si la nueva cantidad es 0, el producto se elimina del pedido.
+        """
         linea = next((l for l in pedido.lineas if l.producto_id == producto_id), None)
         if linea:
-            linea.modificar_cantidad(nueva_cantidad)
+            if nueva_cantidad == 0:
+                self.db.delete(linea)
+            else:
+                linea.modificar_cantidad(nueva_cantidad)
             self.db.commit()
             self.db.refresh(pedido)
         return pedido
